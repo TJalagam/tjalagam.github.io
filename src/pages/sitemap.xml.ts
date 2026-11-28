@@ -1,12 +1,12 @@
 import type { APIRoute } from 'astro';
 import { pathTo } from '../site';
-import { publicWriting, readingLink } from '../lib/writing';
+import { localArticlePath, publicWriting } from '../lib/writing';
 
 export const GET: APIRoute = async ({ site, url }) => {
   const entries = await publicWriting();
   const paths = [pathTo(), pathTo('writing/'), pathTo('about/')];
   if (entries.some(({ data }) => data.type === 'Independent Commentary')) paths.push(pathTo('commentary/'));
-  paths.push(...entries.filter(({ data }) => !data.externalUrl).map(readingLink));
+  paths.push(...entries.map(localArticlePath).filter((path) => path !== undefined));
   const urls = paths.map((path) => {
     const href = new URL(path, site ?? url).href.replaceAll('&', '&amp;');
     return `<url><loc>${href}</loc></url>`;

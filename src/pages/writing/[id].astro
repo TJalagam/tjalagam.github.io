@@ -2,12 +2,12 @@
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import WritingList from '../../components/WritingList.astro';
-import { displayDate, publicWriting, type Writing } from '../../lib/writing';
+import { displayDate, localArticlePath, publicWriting, type Writing } from '../../lib/writing';
 import { pathTo, site } from '../../site';
 
 export async function getStaticPaths() {
   const entries = await publicWriting();
-  return entries.filter(({ data }) => !data.externalUrl).map((entry) => ({
+  return entries.filter(localArticlePath).map((entry) => ({
     params: { id: entry.id },
     props: {
       entry,

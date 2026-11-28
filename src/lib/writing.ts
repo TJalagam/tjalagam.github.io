@@ -12,8 +12,12 @@ export async function publicWriting() {
   );
 }
 
-export function readingLink({ id, data }: Writing) {
-  return data.externalUrl ?? pathTo(`writing/${id}/`);
+export function localArticlePath({ id, data }: Writing) {
+  return data.externalUrl || data.printEdition ? undefined : pathTo(`writing/${id}/`);
+}
+
+export function readingLink(entry: Writing) {
+  return entry.data.externalUrl ?? localArticlePath(entry);
 }
 
 export function displayDate(date: string) {

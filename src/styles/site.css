@@ -82,7 +82,7 @@ nav a:hover, nav a[aria-current='page'], .footer-links a:hover { color: var(--na
 .writing-row { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.55fr); gap: 1rem 2rem; padding-block: 1.65rem; border-top: 1px solid var(--rule); }
 .entry-meta { display: flex; flex-direction: column; gap: .45rem; color: var(--muted); font-size: .9rem; }
 .entry-meta .label { letter-spacing: .08em; }
-.writing-row h3 { font: 500 clamp(1.72rem, 3.5vw, 2.6rem)/1.08 var(--serif); }
+.writing-row h3 { color: var(--navy); font: 500 clamp(1.72rem, 3.5vw, 2.6rem)/1.08 var(--serif); }
 .writing-row h3 a { text-decoration: none; }
 .writing-row h3 a:hover { text-decoration: underline; }
 .writing-row p { margin-top: .45rem; max-width: 65ch; }

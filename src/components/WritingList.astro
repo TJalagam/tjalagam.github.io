@@ -7,6 +7,7 @@ const { entries, filterable = false } = Astro.props;
 <ul class="writing-list">
   {entries.map((entry) => {
     const { data } = entry;
+    const href = readingLink(entry);
     return (
       <li class="writing-row" data-category={filterable ? data.category : undefined} data-type={filterable ? data.type : undefined}>
         <div class="entry-meta">
@@ -15,14 +16,15 @@ const { entries, filterable = false } = Astro.props;
           {data.date && <time datetime={data.date}>{displayDate(data.date)}</time>}
         </div>
         <div>
-          <h3><a href={readingLink(entry)}>{data.title}</a></h3>
+          <h3>{href ? <a href={href}>{data.title}</a> : data.title}</h3>
           {(data.publication || data.publicationStatus) &&
             <p class="publication">{[data.publication, data.publicationStatus].filter(Boolean).join(' · ')}</p>
           }
           <p>{data.description}</p>
-          <a class="text-link" href={readingLink(entry)} aria-label={`Read “${data.title}”${data.externalUrl ? ' at the original publication' : ''}`}>
+          {data.printEdition && <p class="publication">Print edition · {data.printEdition}</p>}
+          {href && <a class="text-link" href={href} aria-label={`Read “${data.title}”${data.externalUrl ? ' at the original publication' : ''}`}>
             {data.externalUrl ? 'Read at the original publication' : 'Read the piece'}
-          </a>
+          </a>}
         </div>
       </li>
     );
