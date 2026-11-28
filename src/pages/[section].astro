@@ -1,0 +1,17 @@
+---
+import Site from '../layouts/Site.astro';
+import Archive from '../components/Archive.astro';
+import { publicWriting, type Writing } from '../lib/writing';
+export async function getStaticPaths() {
+  const entries = (await publicWriting()).filter(({ data }) => data.type === 'Independent Commentary');
+  return entries.length ? [{ params: { section: 'commentary' }, props: { entries } }] : [];
+}
+const { entries } = Astro.props as { entries: Writing[] };
+---
+<Site title="Commentary" section="Commentary" description="Independent analysis and essays by Tarini Jalagam.">
+  <header class="page-head">
+    <h1>Commentary</h1>
+    <p class="dek">Independent analysis and essays on politics, policy, and society.</p>
+  </header>
+  <Archive entries={entries} />
+</Site>

@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import Archive from '../../components/Archive.astro';
+import { publicWriting } from '../../lib/writing';
+const entries = await publicWriting();
+---
+<Site title="Writing" section="Writing" description="Browse Tarini Jalagam’s journalism, essays, independent commentary, and research.">
+  <header class="page-head">
+    <h1>Writing</h1>
+    <p class="dek">An archive of journalism, essays, commentary, and research.</p>
+  </header>
+  <Archive entries={entries} />
+</Site>

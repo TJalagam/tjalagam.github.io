@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import WritingList from '../../components/WritingList.astro';
+import { displayDate, publicWriting, type Writing } from '../../lib/writing';
+import { pathTo, site } from '../../site';
+
+export async function getStaticPaths() {
+  const entries = await publicWriting();
+  return entries.filter(({ data }) => !data.externalUrl).map((entry) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      related: entries.filter((other) => other.id !== entry.id && other.data.category === entry.data.category).slice(0, 2),
+    },
+  }));
+}
+const { entry, related } = Astro.props as { entry: Writing; related: Writing[] };
+const { data } = entry;
+const { Content } = await render(entry);
+---
+<Site title={data.title} section="Writing" description={data.description} article>
+  <article class="article">
+    <header class="article-head">
+      <a class="text-link back" href={pathTo('writing/')}>Writing archive</a>
+      <p class="label">{data.category}</p>
+      <h1>{data.title}</h1>
+      {data.subtitle && <p class="dek">{data.subtitle}</p>}
+      <p class="byline">By {site.name}{data.date && <> · <time datetime={data.date}>{displayDate(data.date)}</time></>}</p>
+      <p class="publication">{data.type} · {data.publicationStatus}</p>
+      {data.publication && <p class="publication">{data.publication}</p>}
+    </header>
+    <div class="prose article-body"><Content /></div>
+  </article>
+  {related.length > 0 && (
+    <section class="selected" aria-labelledby="related-title">
+      <div class="section-heading"><h2 id="related-title">Related Writing</h2></div>
+      <WritingList entries={related} />
+    </section>
+  )}
+</Site>

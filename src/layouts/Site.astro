@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/manrope/wght.css';
+import '../styles/site.css';
+import { getImage } from 'astro:assets';
+import cover from '../assets/civic-architecture.jpg';
+import { site, pathTo } from '../site';
+import { publicWriting } from '../lib/writing';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: 'Home' | 'Writing' | 'Commentary' | 'About';
+  article?: boolean;
+  noindex?: boolean;
+}
+const { title, description = site.description, section, article, noindex } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Politics, Policy & Public Life`;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const coverImage = !noindex && Astro.site ? await getImage({ src: cover, width: 900, format: 'jpeg', quality: 72 }) : undefined;
+const socialImage = coverImage && new URL(coverImage.src, Astro.site).href;
+const socialImageAlt = 'Black-and-white editorial image of stone steps and columns.';
+const hasCommentary = (await publicWriting()).some(({ data }) => data.type === 'Independent Commentary');
+const nav = [
+  { label: 'Home', href: pathTo() },
+  { label: 'Writing', href: pathTo('writing/') },
+  ...(hasCommentary ? [{ label: 'Commentary', href: pathTo('commentary/') }] : []),
+  { label: 'About', href: pathTo('about/') },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9f6" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && !noindex && <link rel="canonical" href={canonical.href} />}
+    <link rel="icon" href={pathTo('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && !noindex && <meta property="og:url" content={canonical.href} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    {socialImage && <meta property="og:image:alt" content={socialImageAlt} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    {socialImage && <meta name="twitter:image:alt" content={socialImageAlt} />}
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="frame header-inner">
+        <a class="brand" href={pathTo()} aria-label="Tarini Jalagam home">
+          <span class="monogram" aria-hidden="true">TJ</span><span>{site.name}</span>
+        </a>
+        <nav aria-label="Main navigation">
+          {nav.map(({ label, href }) => <a href={href} aria-current={label === section ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="frame" tabindex="-1"><slot /></main>
+    <footer class="footer">
+      <div class="frame footer-inner">
+        <div><a class="footer-name" href={pathTo()}>{site.name}</a><p>{site.description}</p></div>
+        <div class="footer-links">
+          <a href={pathTo('writing/')}>Writing</a>
+          <a href={pathTo('about/')}>About</a>
+          {site.email && <a href={`mailto:${site.email}`}>Contact</a>}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

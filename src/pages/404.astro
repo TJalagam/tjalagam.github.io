@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import { pathTo } from '../site';
+---
+<Site title="Page not found" noindex>
+  <header class="page-head"><h1>Page not found</h1><p class="dek">This page may have moved.</p></header>
+  <p class="home-links"><a class="text-link" href={pathTo()}>Return home</a><a class="text-link" href={pathTo('writing/')}>Browse writing</a></p>
+</Site>
