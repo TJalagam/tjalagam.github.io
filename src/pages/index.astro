@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import mastheadImage from '../assets/civic-architecture.jpg';
 import Site from '../layouts/Site.astro';
 import WritingList from '../components/WritingList.astro';
 import { publicWriting } from '../lib/writing';
@@ -10,14 +8,9 @@ const featured = (await publicWriting()).filter(({ data }) => data.featured).sli
 ---
 <Site section="Home">
   <section class="masthead" aria-labelledby="home-title">
-    <div class="masthead-copy">
-      <p class="label">Writing portfolio</p>
-      <h1 id="home-title">Tarini <br />Jalagam</h1>
-      <p class="dek">Writing on politics, policy,<br class="desktop-break" /> and public life.</p>
-    </div>
-    <div class="masthead-art" aria-hidden="true">
-      <Image src={mastheadImage} alt="" widths={[480, 800, 1200]} sizes="(max-width: 752px) 92vw, 50vw" format="webp" quality={77} priority />
-    </div>
+    <p class="label">Writing portfolio</p>
+    <h1 id="home-title">Tarini Jalagam</h1>
+    <p class="dek">Writing on politics, policy, and public life.</p>
   </section>
   <section class="intro" aria-labelledby="intro-title">
     <h2 class="label" id="intro-title">Introduction</h2>

@@ -52,19 +52,17 @@ nav a:hover, nav a[aria-current='page'], .footer-links a:hover { color: var(--na
 .footer-name { font: 500 1.65rem/1.15 var(--serif); text-decoration: none; }
 .footer p { margin-top: .2rem; color: var(--muted); font-size: .88rem; }
 
-.masthead { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: stretch; padding-block: clamp(2.5rem, 6vw, 5.75rem) clamp(2rem, 5vw, 4rem); }
-.masthead-copy { padding-block: clamp(.5rem, 2vw, 2.25rem); padding-right: clamp(1rem, 4vw, 4rem); align-self: center; }
+.masthead { padding-block: clamp(3.6rem, 9vw, 7.75rem) clamp(2.6rem, 6vw, 5rem); }
 .masthead h1 {
   margin-top: clamp(1rem, 2.6vw, 2rem);
   color: var(--navy);
-  font: 500 clamp(4rem, 9.45vw, 9rem)/.81 var(--serif);
+  font: 500 clamp(3.6rem, 11vw, 10rem)/.88 var(--serif);
   letter-spacing: -.066em;
+  text-wrap: balance;
 }
 .label { color: var(--navy); font: 750 .875rem/1.4 var(--sans); letter-spacing: .13em; text-transform: uppercase; }
 .dek { color: var(--navy); font: 400 clamp(1.5rem, 2.6vw, 2.25rem)/1.18 var(--serif); }
-.masthead .dek { margin-top: clamp(1.35rem, 3vw, 2.25rem); }
-.masthead-art { min-height: 18rem; position: relative; background: #dcdad4; overflow: hidden; }
-.masthead-art img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.masthead .dek { margin-top: clamp(1.2rem, 2.6vw, 1.9rem); }
 
 .intro { border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.55fr); gap: 1rem 2rem; padding-block: clamp(1.8rem, 4vw, 3.4rem); }
 .intro .label { padding-top: .35rem; }
@@ -128,11 +126,7 @@ nav a:hover, nav a[aria-current='page'], .footer-links a:hover { color: var(--na
 .prose .footnotes .sr-only { position: static; width: auto; height: auto; margin: 0; clip-path: none; }
 
 @media (max-width: 47rem) {
-  .masthead, .intro, .writing-row, .with-portrait { grid-template-columns: minmax(0, 1fr); }
-  .masthead-copy { padding: 0 0 1.6rem; }
-  .masthead h1 { font-size: clamp(3.55rem, 11.7vw, 5.8rem); line-height: .92; }
-  .masthead h1 br, .desktop-break { display: none; }
-  .masthead-art { aspect-ratio: 1.8; min-height: 0; }
+  .intro, .writing-row, .with-portrait { grid-template-columns: minmax(0, 1fr); }
   .entry-meta { flex-flow: row wrap; gap: .25rem .9rem; }
 }
 @media (max-width: 27rem) {

@@ -88,4 +88,4 @@ Verify the domain with GitHub, set the desired domain under **Settings → Pages
 
 ## Maintenance
 
-Edit the introduction in `src/pages/index.astro`, the biography in `src/pages/about.astro`, and shared styles in `src/styles/site.css`. The masthead uses an AI-generated editorial image of anonymous civic architecture at `src/assets/civic-architecture.jpg`. It was made with the built-in image generator using this prompt: “Wide black-and-white 35mm editorial photograph for a political writing portfolio. A tightly cropped anonymous neoclassical civic building, shot diagonally at street level. Fluted limestone columns and monumental stone stairs, strong daylight and a diagonal shadow, fine film grain. Quiet, almost abstract composition with rich shadows. Landscape 3:2. No people, text, signage, graphics, or frame.” The site requires no hosted runtime, third-party scripts, or accounts for visitors.
+Edit the introduction in `src/pages/index.astro`, the biography in `src/pages/about.astro`, and shared styles in `src/styles/site.css`. The site requires no hosted runtime, third-party scripts, or accounts for visitors.
