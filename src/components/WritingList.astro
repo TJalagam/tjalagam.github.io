@@ -22,6 +22,7 @@ const { entries, filterable = false } = Astro.props;
           }
           <p>{data.description}</p>
           {data.printEdition && <p class="publication">Print edition · {data.printEdition}</p>}
+          {data.listingOnly && !data.printEdition && !href && <p class="publication">Publisher link pending</p>}
           {href && <a class="text-link" href={href} aria-label={`Read “${data.title}”${data.externalUrl ? ' at the original publication' : ''}`}>
             {data.externalUrl ? 'Read at the original publication' : 'Read the piece'}
           </a>}

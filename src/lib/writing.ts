@@ -13,7 +13,7 @@ export async function publicWriting() {
 }
 
 export function localArticlePath({ id, data }: Writing) {
-  return data.externalUrl || data.printEdition ? undefined : pathTo(`writing/${id}/`);
+  return data.externalUrl || data.printEdition || data.listingOnly ? undefined : pathTo(`writing/${id}/`);
 }
 
 export function readingLink(entry: Writing) {

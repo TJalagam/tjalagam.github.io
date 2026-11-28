@@ -18,6 +18,7 @@ const writing = defineCollection({
     type: z.enum(writingTypes),
     publication: z.string().trim().min(1).optional(),
     printEdition: z.string().trim().min(1).optional(),
+    listingOnly: z.boolean().default(false),
     publicationStatus: z.enum(publicationStatuses),
     externalUrl: z.url({ protocol: /^https?$/ }).optional(),
     featured: z.boolean().default(false),
