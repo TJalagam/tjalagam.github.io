@@ -8,10 +8,8 @@ import { site, pathTo } from '../site';
   </header>
   <div class:list={['about-layout', { 'with-portrait': site.portrait.path }]}>
     <div class="prose">
-      <p>I'm Tarini Jalagam, a sophomore at The Lawrenceville School in New Jersey. I write about politics, public policy, and technology. I’m especially interested in what happens when institutions have to put their principles into practice.</p>
-      <p>For <em>The Lawrence</em>, I’ve written about White House press access, the politics of financial relief, and how colleges respond to sexual violence. My work for <em>TechTrek</em> follows questions raised by new research, from how autonomous AI agents should be supervised to what ultrafast cameras let scientists see.</p>
-      <p>My essays have taken me in other directions. For the New Jersey Judiciary’s Law Day contest, I wrote about what it takes for a legal promise of equality to hold in practice. For the John Locke essay competition, I explored why people care what happens to their bodies after death.</p>
-      <p>I'm also involved in debate, civic leadership, and research. Those experiences give me more questions to write about, especially about who gets heard in public decisions and how those decisions affect people’s lives.</p>
+      <p>I’m Tarini Jalagam, a sophomore at The Lawrenceville School in New Jersey. I write about how decisions get made and who gets a say in them.</p>
+      <p>I write opinion pieces for <em>The Lawrence</em> and cover technology for <em>TechTrek</em>. I’m drawn to stories where the rules are being debated, from who gets to report from the White House to how much authority we give AI systems. I want to understand who sets those rules and what happens when someone challenges them.</p>
       {site.email && <section class="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2><a href={`mailto:${site.email}`}>{site.email}</a></section>}
     </div>
     {site.portrait.path && <img class="portrait" src={pathTo(site.portrait.path)} alt={site.portrait.alt} decoding="async" />}
