@@ -8,9 +8,10 @@ import { site, pathTo } from '../site';
   </header>
   <div class:list={['about-layout', { 'with-portrait': site.portrait.path }]}>
     <div class="prose">
-      <p>I'm Tarini Jalagam, a sophomore at The Lawrenceville School in New Jersey.</p>
-      <p>I write about politics, public policy, technology, and the questions connecting institutions to everyday life. My work includes journalism for <em>The Lawrence</em> and <em>Tech Trek</em>, alongside essays developed through academic writing competitions.</p>
-      <p>Outside of writing, I'm involved in debate, civic leadership, and research. These experiences inform the questions I explore, but writing is where I get to examine them more closely.</p>
+      <p>I'm Tarini Jalagam, a sophomore at The Lawrenceville School in New Jersey. I write about politics, public policy, and technology. I’m especially interested in what happens when institutions have to put their principles into practice.</p>
+      <p>For <em>The Lawrence</em>, I’ve written about White House press access, the politics of financial relief, and how colleges respond to sexual violence. My work for <em>TechTrek</em> follows questions raised by new research, from how autonomous AI agents should be supervised to what ultrafast cameras let scientists see.</p>
+      <p>My essays have taken me in other directions. For the New Jersey Judiciary’s Law Day contest, I wrote about what it takes for a legal promise of equality to hold in practice. For the John Locke essay competition, I explored why people care what happens to their bodies after death.</p>
+      <p>I'm also involved in debate, civic leadership, and research. Those experiences give me more questions to write about, especially about who gets heard in public decisions and how those decisions affect people’s lives.</p>
       {site.email && <section class="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2><a href={`mailto:${site.email}`}>{site.email}</a></section>}
     </div>
     {site.portrait.path && <img class="portrait" src={pathTo(site.portrait.path)} alt={site.portrait.alt} decoding="async" />}

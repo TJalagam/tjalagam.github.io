@@ -110,14 +110,19 @@ nav a:hover, nav a[aria-current='page'], .footer-links a:hover { color: var(--na
 .prose h2, .prose h3 { color: var(--navy); line-height: 1.1; }
 .contact { border-top: 1px solid var(--rule); padding-top: 1.2rem; margin-top: 2rem; }
 .contact a { display: inline-block; margin-top: .7rem; font: 700 .95rem/1.5 var(--sans); }
-.article { max-width: 52rem; margin-inline: auto; }
+.article { max-width: 58rem; margin-inline: auto; }
 .article-head { padding-block: clamp(2rem, 6vw, 5rem) 1.65rem; border-bottom: 1px solid var(--rule); }
 .article-head .back { display: inline-block; margin-bottom: 1.75rem; }
 .article-head .label { margin-bottom: .8rem; }
 .article h1 { font-size: clamp(2.9rem, 7.5vw, 5.8rem); }
 .article-head .dek { margin-top: .8rem; }
 .article-head .byline { margin-top: 1.2rem; }
-.article-body { padding-block: 1.7rem 3rem; }
+.article-body {
+  max-width: 50rem;
+  padding-block: 1.7rem 3rem;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  line-height: 1.58;
+}
 .prose blockquote { margin-inline: 0; border-left: 2px solid var(--rule); padding-left: 1em; }
 .prose pre { white-space: pre-wrap; }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }

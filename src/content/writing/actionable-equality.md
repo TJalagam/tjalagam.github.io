@@ -1,12 +1,12 @@
 ---
 title: "Actionable Equality"
-subtitle: "Winner, 2026 New Jersey Judiciary Statewide Law Day Essay Contest"
 description: "An essay on how the rule of law gives practical force to the Declaration of Independence’s promise of equality."
 date: "2026"
 category: "Law & Society"
 type: "Competition Essay"
 publication: "New Jersey Judiciary Statewide Law Day Essay Contest"
 publicationStatus: "Awarded"
+recognition: "Winning Essay"
 featured: false
 draft: false
 visibility: "public"

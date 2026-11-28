@@ -1,11 +1,11 @@
 ---
 title: "The Body We Cannot Leave Behind"
-subtitle: "Very High Commendation, Junior Global Essay Prize in Psychology"
 description: "A psychology essay on why people care what happens to their bodies after death, drawing on grief, mortality, and funerary traditions."
 category: "Essays"
 type: "Competition Essay"
 publication: "John Locke Institute · Junior Global Essay Prize in Psychology"
 publicationStatus: "Awarded"
+recognition: "Very High Commendation"
 featured: false
 draft: false
 visibility: "public"

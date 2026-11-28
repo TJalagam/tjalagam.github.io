@@ -27,7 +27,7 @@ const { Content } = await render(entry);
       <h1>{data.title}</h1>
       {data.subtitle && <p class="dek">{data.subtitle}</p>}
       <p class="byline">By {site.name}{data.date && <> · <time datetime={data.date}>{displayDate(data.date)}</time></>}</p>
-      <p class="publication">{data.type} · {data.publicationStatus}</p>
+      <p class="publication">{data.type} · {data.recognition ?? data.publicationStatus}</p>
       {data.publication && <p class="publication">{data.publication}</p>}
       {data.printEdition && <p class="publication">Print edition · {data.printEdition}</p>}
     </header>

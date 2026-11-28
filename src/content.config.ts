@@ -20,6 +20,7 @@ const writing = defineCollection({
     printEdition: z.string().trim().min(1).optional(),
     listingOnly: z.boolean().default(false),
     publicationStatus: z.enum(publicationStatuses),
+    recognition: z.string().trim().min(1).optional(),
     externalUrl: z.url({ protocol: /^https?$/ }).optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(true),

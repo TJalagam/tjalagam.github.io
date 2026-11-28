@@ -17,9 +17,7 @@ const { entries, filterable = false } = Astro.props;
         </div>
         <div>
           <h3>{href ? <a href={href}>{data.title}</a> : data.title}</h3>
-          {(data.publication || data.publicationStatus) &&
-            <p class="publication">{[data.publication, data.publicationStatus].filter(Boolean).join(' · ')}</p>
-          }
+          <p class="publication">{[data.publication, data.recognition ?? data.publicationStatus].filter(Boolean).join(' · ')}</p>
           <p>{data.description}</p>
           {data.printEdition && <p class="publication">Print edition · {data.printEdition}</p>}
           {data.listingOnly && !data.printEdition && !href && <p class="publication">Publisher link pending</p>}
