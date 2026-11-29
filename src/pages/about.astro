@@ -10,6 +10,8 @@ import { site, pathTo } from '../site';
     <div class="prose">
       <p>I’m Tarini Jalagam, a sophomore at The Lawrenceville School in New Jersey. I enjoy writing because it gives me a chance to spend more time with things I’m curious about.</p>
       <p>My work ranges from opinion columns on press freedom and public policy for <em>The Lawrence</em> to stories on AI and new imaging technology for <em>TechTrek</em>. I also enjoy writing longer essays, where I have more room to develop an argument or work through a question that doesn’t have an easy answer.</p>
+      <p>Two essays I’m especially proud of are <a href={pathTo('writing/actionable-equality/')}>“Actionable Equality”</a>, a winning essay in the 2026 New Jersey Judiciary Statewide Law Day Essay Contest, and <a href={pathTo('writing/the-body-we-cannot-leave-behind/')}>“The Body We Cannot Leave Behind”</a>, which received a Very High Commendation in the John Locke Institute’s Junior Global Essay Prize in Psychology.</p>
+      <p>Outside of writing, I spend a lot of time doing Congressional Debate. I like digging into a bill and hearing how other people think it would play out. I’m also involved in civic leadership, which gives me a more hands-on way to engage with some of the same questions.</p>
       {site.email && <section class="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2><a href={`mailto:${site.email}`}>{site.email}</a></section>}
     </div>
     {site.portrait.path && <img class="portrait" src={pathTo(site.portrait.path)} alt={site.portrait.alt} decoding="async" />}
