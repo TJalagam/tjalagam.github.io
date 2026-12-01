@@ -5,7 +5,8 @@ category: "Technology & Research"
 type: "Published Journalism"
 publication: "TechTrek"
 publicationStatus: "Published"
-featured: true
+featured: false
+editorialOrder: 7
 draft: false
 visibility: "public"
 permissionStatus: "granted"

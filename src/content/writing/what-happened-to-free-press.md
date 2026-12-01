@@ -8,6 +8,7 @@ publication: "The Lawrence"
 printEdition: "Vol. CXLVI, no. 11, Opinions, p. 3"
 publicationStatus: "Published"
 featured: true
+editorialOrder: 2
 draft: false
 visibility: "public"
 permissionStatus: "granted"

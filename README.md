@@ -31,7 +31,7 @@ npm run preview
 1. Draft in the ignored `drafts/` folder or another private location.
 2. Once the listing and any accompanying text are cleared for public use, create `src/content/writing/short-article-slug.md`. The filename becomes part of the URL for pieces hosted here. Keep it stable once shared.
 3. Fill in the frontmatter below, replacing the title and description and choosing accurate metadata. Omit optional fields that are unknown.
-4. Set all three public-release fields as shown after approval. Set `featured: true` for pieces to consider for the homepage, which displays up to four newest featured entries. Check the local build before committing.
+4. Set all three public-release fields as shown after approval. Set `featured: true` for pieces you want on the homepage, which displays up to four. To control the order on the homepage and in the archive, use `editorialOrder: 1` for the first piece, `editorialOrder: 2` for the second, and so on. Pieces without a number follow in date order, newest first. Check the local build before committing.
 
 ```yaml
 ---

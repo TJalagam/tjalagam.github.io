@@ -8,6 +8,7 @@ export async function publicWriting() {
     data.visibility === 'public' && data.draft === false && data.permissionStatus === 'granted'
   );
   return entries.sort((a, b) =>
+    a.data.editorialOrder - b.data.editorialOrder ||
     (b.data.date ?? '').localeCompare(a.data.date ?? '') || a.data.title.localeCompare(b.data.title)
   );
 }

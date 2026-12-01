@@ -6,7 +6,8 @@ type: "Competition Essay"
 publication: "John Locke Institute · Junior Global Essay Prize in Psychology"
 publicationStatus: "Awarded"
 recognition: "Very High Commendation"
-featured: false
+featured: true
+editorialOrder: 1
 draft: false
 visibility: "public"
 permissionStatus: "granted"

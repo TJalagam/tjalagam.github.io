@@ -23,6 +23,7 @@ const writing = defineCollection({
     recognition: z.string().trim().min(1).optional(),
     externalUrl: z.url({ protocol: /^https?$/ }).optional(),
     featured: z.boolean().default(false),
+    editorialOrder: z.number().int().positive().default(Number.MAX_SAFE_INTEGER),
     draft: z.boolean().default(true),
     visibility: z.enum(['public', 'private']).default('private'),
     permissionStatus: z.enum(['pending', 'granted', 'denied']).default('pending'),

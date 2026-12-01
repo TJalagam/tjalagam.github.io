@@ -6,6 +6,7 @@ type: "Published Journalism"
 publication: "The Lawrence"
 publicationStatus: "Published"
 featured: false
+editorialOrder: 5
 draft: false
 visibility: "public"
 permissionStatus: "granted"

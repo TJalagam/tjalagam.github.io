@@ -6,6 +6,7 @@ type: "Published Journalism"
 publication: "TechTrek"
 publicationStatus: "Published"
 featured: false
+editorialOrder: 8
 draft: false
 visibility: "public"
 permissionStatus: "granted"

@@ -7,7 +7,8 @@ type: "Published Journalism"
 publication: "The Lawrence"
 printEdition: "Vol. CXLVI, no. 10, Opinions, p. 2"
 publicationStatus: "Published"
-featured: true
+featured: false
+editorialOrder: 6
 draft: false
 visibility: "public"
 permissionStatus: "granted"

@@ -7,7 +7,8 @@ type: "Competition Essay"
 publication: "New Jersey Judiciary Statewide Law Day Essay Contest"
 publicationStatus: "Awarded"
 recognition: "Winning Essay"
-featured: false
+featured: true
+editorialOrder: 3
 draft: false
 visibility: "public"
 permissionStatus: "granted"
